@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitPulse Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar" aria-label="Daily overview">
+      <div>
+        <p class="eyebrow">Daily fitness control</p>
+        <h1>FitPulse</h1>
+      </div>
+      <button class="icon-button" id="resetDay" type="button" aria-label="Reset today's progress" title="Reset today's progress">
+        <span aria-hidden="true">R</span>
+      </button>
+    </section>
+
+    <section class="dashboard" aria-label="Hydration and steps dashboard">
+      <article class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Today</p>
+          <h2>Hydrate steady. Move with intent.</h2>
+          <p class="hero-note">Track water glasses and step progress with quick controls built for daily use.</p>
+        </div>
+        <div class="athlete-visual" aria-hidden="true">
+          <div class="sun-disc"></div>
+          <div class="runner">
+            <span class="runner-head"></span>
+            <span class="runner-body"></span>
+            <span class="runner-arm runner-arm-left"></span>
+            <span class="runner-arm runner-arm-right"></span>
+            <span class="runner-leg runner-leg-left"></span>
+            <span class="runner-leg runner-leg-right"></span>
+          </div>
+          <div class="track-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="metric-card water-card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Water</p>
+            <h2><span id="waterCount">0</span>/<span id="waterGoalText">8</span> glasses</h2>
+          </div>
+          <span class="status-pill" id="waterStatus">Start</span>
+        </div>
+        <div class="progress-ring" aria-label="Water progress">
+          <svg viewBox="0 0 120 120" role="img">
+            <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+            <circle class="ring-fill" id="waterRing" cx="60" cy="60" r="50"></circle>
+          </svg>
+          <div class="ring-center">
+            <strong id="waterPercent">0%</strong>
+            <span>filled</span>
+          </div>
+        </div>
+        <div class="quick-actions" aria-label="Water controls">
+          <button id="waterMinus" type="button">-1</button>
+          <button id="waterPlus" type="button">+1 glass</button>
+        </div>
+        <label class="field-label" for="waterGoal">Daily glass goal</label>
+        <input id="waterGoal" type="number" min="1" max="30" step="1" value="8">
+      </article>
+
+      <article class="metric-card steps-card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Steps</p>
+            <h2><span id="stepCount">0</span>/<span id="stepGoalText">10000</span></h2>
+          </div>
+          <span class="status-pill" id="stepStatus">Warm up</span>
+        </div>
+        <div class="step-meter" aria-label="Step progress">
+          <div class="step-meter-fill" id="stepFill"></div>
+        </div>
+        <div class="step-summary">
+          <span id="stepPercent">0%</span>
+          <span id="stepLeft">10,000 left</span>
+        </div>
+        <div class="quick-actions" aria-label="Step controls">
+          <button id="stepMinus" type="button">-500</button>
+          <button id="stepPlus" type="button">+500 steps</button>
+        </div>
+        <div class="input-grid">
+          <div>
+            <label class="field-label" for="stepInput">Current steps</label>
+            <input id="stepInput" type="number" min="0" step="100" value="0">
+          </div>
+          <div>
+            <label class="field-label" for="stepGoal">Step goal</label>
+            <input id="stepGoal" type="number" min="1000" step="500" value="10000">
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-card">
+        <div class="card-header compact">
+          <div>
+            <p class="eyebrow">Daily rhythm</p>
+            <h2>Next moves</h2>
+          </div>
+        </div>
+        <ul class="habit-list">
+          <li>
+            <span class="habit-dot"></span>
+            <div>
+              <strong>Morning</strong>
+              <p>Drink 2 glasses before your first long work block.</p>
+            </div>
+          </li>
+          <li>
+            <span class="habit-dot"></span>
+            <div>
+              <strong>Afternoon</strong>
+              <p>Walk 1,500 steps after lunch to restart your pace.</p>
+            </div>
+          </li>
+          <li>
+            <span class="habit-dot"></span>
+            <div>
+              <strong>Evening</strong>
+              <p>Close the remaining gap and log your final water glass.</p>
+            </div>
+          </li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
